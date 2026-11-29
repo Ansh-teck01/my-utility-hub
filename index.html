@@ -601,7 +601,14 @@ let calcOperator = null;
 
 function pressNumber(number) {
   calcValue += number;
-  document.getElementById("calcDisplay").innerText = calcValue;
+
+  let displayValue = calcValue;
+
+  if (firstNumber !== null && calcOperator !== null) {
+    displayValue = firstNumber + " " + calcOperator + " " + calcValue;
+  }
+
+  document.getElementById("calcDisplay").innerText = displayValue;
 }
 
 function calculate(operator) {
@@ -609,10 +616,12 @@ function calculate(operator) {
 
   firstNumber = Number(calcValue);
   calcOperator = operator;
-  calcValue = "";
-  document.getElementById("calcDisplay").innerText = "0";
-}
 
+  document.getElementById("calcDisplay").innerText =
+    firstNumber + " " + operator;
+
+  calcValue = "";
+}
 function calculateResult() {
   if (firstNumber === null || calcValue === "") return;
 
