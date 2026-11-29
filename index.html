@@ -213,6 +213,29 @@ body.dark-mode p {
       <h3 id="result">Result: 0</h3>
     </section>
 
+<section class="card" id="stopwatch">
+  <h2>⏱️ Stopwatch</h2>
+
+  <h1 id="stopwatchDisplay">00:00:00</h1>
+
+  <button onclick="startStopwatch()">▶️ Start</button>
+
+  <button onclick="pauseStopwatch()">⏸️ Pause</button>
+
+  <button onclick="resetStopwatch()">🔄 Reset</button>
+</section>
+    
+<section class="card" id="ageCalculator">
+  <h2>🎂 Age Calculator</h2>
+
+  <label>Date of Birth:</label>
+  <input type="date" id="birthDate">
+
+  <button onclick="calculateAge()">Calculate Age</button>
+
+  <h3 id="ageResult">Your age will appear here</h3>
+</section>
+
     <section class="card" id="notes">
       <h2>📝 My Notes</h2>
 
@@ -295,6 +318,79 @@ function calculate(operator) {
 
   document.getElementById("result").innerText =
     "Result: " + answer;
+}
+let stopwatchInterval = null;
+let elapsedTime = 0;
+
+function startStopwatch() {
+  if (stopwatchInterval) return;
+
+  let startTime = Date.now() - elapsedTime;
+
+  stopwatchInterval = setInterval(function() {
+    elapsedTime = Date.now() - startTime;
+
+    let hours = Math.floor(elapsedTime / 3600000);
+    let minutes = Math.floor((elapsedTime % 3600000) / 60000);
+    let seconds = Math.floor((elapsedTime % 60000) / 1000);
+
+    document.getElementById("stopwatchDisplay").innerText =
+      String(hours).padStart(2, "0") + ":" +
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0");
+  }, 100);
+}
+
+function pauseStopwatch() {
+  clearInterval(stopwatchInterval);
+  stopwatchInterval = null;
+}
+
+function resetStopwatch() {
+  pauseStopwatch();
+  elapsedTime = 0;
+  document.getElementById("stopwatchDisplay").innerText = "00:00:00";
+}
+  
+function calculateAge() {
+  let birthDate = document.getElementById("birthDate").value;
+
+  if (birthDate === "") {
+    document.getElementById("ageResult").innerText =
+      "Please select your birth date!";
+    return;
+  }
+
+  let today = new Date();
+  let birth = new Date(birthDate + "T00:00:00");
+
+  if (birth > today) {
+    document.getElementById("ageResult").innerText =
+      "Birth date cannot be in the future!";
+    return;
+  }
+
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+  let days = today.getDate() - birth.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      0
+    ).getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  document.getElementById("ageResult").innerText =
+    "Your Age: " + years + " Years, " +
+    months + " Months, " + days + " Days";
 }
 
 function saveNotes() {
