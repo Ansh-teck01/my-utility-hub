@@ -1,0 +1,70 @@
+ if (operator === "/") {
+    if (b === 0) {
+      document.getElementById("result").innerText =
+        "Cannot divide by zero!";
+      return;
+    }
+    answer = a / b;
+  }
+
+  document.getElementById("result").innerText =
+    "Result: " + answer;
+}
+
+function saveNotes() {
+  document.getElementById("noteMessage").innerText =
+    "Notes saved for this session!";
+}
+
+function clearNotes() {
+  document.getElementById("myNotes").value = "";
+  document.getElementById("noteMessage").innerText =
+    "Notes cleared!";
+}
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let task = input.value.trim();
+
+  if (task === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.appendChild(document.createTextNode(task + " "));
+
+  let btn = document.createElement("button");
+  btn.innerText = "Done";
+
+  btn.onclick = function() {
+    li.remove();
+  };
+
+  li.appendChild(btn);
+  document.getElementById("taskList").appendChild(li);
+  input.value = "";
+}
+
+function rate(number) {
+  let buttons = document.querySelectorAll("#stars button");
+
+  buttons.forEach(function(button, index) {
+    button.innerText = index < number ? "★" : "☆";
+  });
+
+  document.getElementById("ratingResult").innerText =
+    "Thank you! Your rating: " + number + "/5";
+}
+
+function updateClock() {
+  document.getElementById("clock").innerText =
+    "Date & Time: " + new Date().toLocaleString();
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
