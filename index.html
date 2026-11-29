@@ -1,70 +1,236 @@
- if (operator === "/") {
-    if (b === 0) {
-      document.getElementById("result").innerText =
-        "Cannot divide by zero!";
-      return;
-    }
-    answer = a / b;
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Utility Hub by Ansh Singh</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172554;
+}
+
+header {
+  background: #172554;
+  color: white;
+  padding: 25px 18px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 5px 0;
+  font-size: 27px;
+}
+
+header p {
+  color: #bfdbfe;
+}
+
+nav {
+  background: white;
+  padding: 13px;
+  text-align: center;
+  box-shadow: 0 2px 8px #ddd;
+}
+
+nav a {
+  display: inline-block;
+  color: #1d4ed8;
+  text-decoration: none;
+  margin: 5px 10px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 22px 15px;
+}
+
+.welcome {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #dbe3ef;
+}
+
+.card h2 {
+  color: #1d4ed8;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 11px 15px;
+  margin: 5px 3px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+#stars button {
+  background: transparent;
+  color: #f59e0b;
+  font-size: 30px;
+  padding: 2px;
+}
+
+li {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+#clock {
+  font-weight: bold;
+  color: #1d4ed8;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
   }
 
-  document.getElementById("result").innerText =
-    "Result: " + answer;
+  header h1 {
+    font-size: 22px;
+  }
 }
+</style>
+</head>
 
-function saveNotes() {
-  document.getElementById("noteMessage").innerText =
-    "Notes saved for this session!";
-}
+<body>
 
-function clearNotes() {
-  document.getElementById("myNotes").value = "";
-  document.getElementById("noteMessage").innerText =
-    "Notes cleared!";
-}
+<header>
+  <h1>My Utility Hub</h1>
+  <p>By Ansh Singh</p>
+  <p>Your Everyday Tools, All in One Place</p>
+</header>
 
-function addTask() {
-  let input = document.getElementById("taskInput");
-  let task = input.value.trim();
+<nav>
+  <a href="#calculator">Calculator</a>
+  <a href="#notes">Notes</a>
+  <a href="#todo">To-do</a>
+  <a href="#rating">Rating</a>
+</nav>
 
-  if (task === "") {
-    alert("Please enter a task!");
+<main>
+
+<div class="welcome">
+  <h2>Welcome to My Utility Hub!</h2>
+  <p>Simple, smart and useful tools for everyday life.</p>
+  <p id="clock"></p>
+</div>
+
+<div class="grid">
+
+<section class="card" id="calculator">
+  <h2>🧮 Calculator</h2>
+  <input type="number" id="num1" placeholder="First number">
+  <input type="number" id="num2" placeholder="Second number">
+
+  <button onclick="calculate('+')">+</button>
+  <button onclick="calculate('-')">−</button>
+  <button onclick="calculate('*')">×</button>
+  <button onclick="calculate('/')">÷</button>
+
+  <h3 id="result">Result: 0</h3>
+</section>
+
+<section class="card" id="notes">
+  <h2>📝 My Notes</h2>
+  <textarea id="myNotes" rows="5"
+    placeholder="Write your notes here..."></textarea>
+  <button onclick="saveNotes()">Save Notes</button>
+  <button onclick="clearNotes()">Clear</button>
+  <p id="noteMessage"></p>
+</section>
+
+<section class="card" id="todo">
+  <h2>✅ My To-do List</h2>
+  <input id="taskInput" placeholder="Enter your task">
+  <button onclick="addTask()">Add Task</button>
+  <ul id="taskList"></ul>
+</section>
+
+<section class="card" id="rating">
+  <h2>⭐ Rate Our Website</h2>
+  <p>How was your experience?</p>
+
+  <div id="stars">
+    <button onclick="rate(1)">☆</button>
+    <button onclick="rate(2)">☆</button>
+    <button onclick="rate(3)">☆</button>
+    <button onclick="rate(4)">☆</button>
+    <button onclick="rate(5)">☆</button>
+  </div>
+
+  <p id="ratingResult">Choose your rating!</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <p>© 2026 My Utility Hub by Ansh Singh</p>
+  <p>Made with ❤️ and creativity</p>
+</footer>
+
+<script>
+function calculate(operator) {
+  let a = document.getElementById("num1").value;
+  let b = document.getElementById("num2").value;
+
+  if (a === "" || b === "") {
+    document.getElementById("result").innerText =
+      "Please enter both numbers!";
     return;
   }
 
-  let li = document.createElement("li");
-  li.appendChild(document.createTextNode(task + " "));
+  a = Number(a);
+  b = Number(b);
 
-  let btn = document.createElement("button");
-  btn.innerText = "Done";
+  let answer;
 
-  btn.onclick = function() {
-    li.remove();
-  };
+  if (operator === "+") answer = a + b;
+  if (operator === "-") answer = a - b;
+  if (operator === "*") answer = a * b;
 
-  li.appendChild(btn);
-  document.getElementById("taskList").appendChild(li);
-  input.value = "";
-}
-
-function rate(number) {
-  let buttons = document.querySelectorAll("#stars button");
-
-  buttons.forEach(function(button, index) {
-    button.innerText = index < number ? "★" : "☆";
-  });
-
-  document.getElementById("ratingResult").innerText =
-    "Thank you! Your rating: " + number + "/5";
-}
-
-function updateClock() {
-  document.getElementById("clock").innerText =
-    "Date & Time: " + new Date().toLocaleString();
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-</script>
-
-</body>
-</html>
+ -
