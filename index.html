@@ -247,6 +247,48 @@ body.dark-mode p {
 .motivation-box h3 {
   color: #facc15;
 }
+ 
+/* Daily Tasks Design */
+
+.task-input {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.task-input input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.task-input button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#dailyTaskList {
+  padding-left: 20px;
+}
+
+#dailyTaskList li {
+  padding: 12px;
+  margin: 8px 0;
+  background: #eff6ff;
+  border-radius: 8px;
+  color: #1e293b;
+}
+
+#dailyTaskList li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
 </style>
 </head>
 
@@ -413,7 +455,28 @@ body.dark-mode p {
   <p>This website provides simple and useful online tools to make everyday tasks easier.</p>
   <p>Our tools include Calculator, Notes, To-do List, Star Rating and Date & Time.</p>
   <p>Created with ❤️ by Ansh Singh.</p>
-</section><footer>
+</section>
+<section class="card" id="daily-tasks">
+  <h2>📅 My Daily Tasks</h2>
+  <p>Plan your day. Complete your goals!</p>
+
+  <div class="task-input">
+    <input
+      type="text"
+      id="dailyTaskInput"
+      placeholder="Enter your daily task..."
+    >
+
+    <button onclick="addDailyTask()">
+      + Add Task
+    </button>
+  </div>
+
+  <p id="taskProgress">0 Tasks Completed</p>
+
+  <ul id="dailyTaskList"></ul>
+</section>
+<footer>
   <p>© 2026 My Utility Hub by Ansh Singh</p>
   <p>Made with ❤️ and creativity</p>
 </footer>
@@ -599,6 +662,78 @@ document.getElementById("myNotes").value =
 
 updateClock();
 setInterval(updateClock, 1000);
+ 
+let dailyTasks = JSON.parse(localStorage.getItem("dailyTasks")) || [];
+
+function saveDailyTasks() {
+  localStorage.setItem("dailyTasks", JSON.stringify(dailyTasks));
+}
+
+function addDailyTask() {
+  let input = document.getElementById("dailyTaskInput");
+  let taskName = input.value.trim();
+
+  if (taskName === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  dailyTasks.push({
+    name: taskName,
+    completed: false
+  });
+
+  input.value = "";
+  saveDailyTasks();
+  displayDailyTasks();
+}
+
+function completeDailyTask(index) {
+  dailyTasks[index].completed = !dailyTasks[index].completed;
+  saveDailyTasks();
+  displayDailyTasks();
+}
+
+function deleteDailyTask(index) {
+  dailyTasks.splice(index, 1);
+  saveDailyTasks();
+  displayDailyTasks();
+}
+
+function displayDailyTasks() {
+  let list = document.getElementById("dailyTaskList");
+  let progress = document.getElementById("taskProgress");
+
+  list.innerHTML = "";
+
+  let completedCount = dailyTasks.filter(task => task.completed).length;
+
+  progress.innerText =
+    completedCount + " / " + dailyTasks.length + " Tasks Completed";
+
+  dailyTasks.forEach((task, index) => {
+    let li = document.createElement("li");
+
+    if (task.completed) {
+      li.classList.add("completed");
+    }
+
+    li.innerHTML = `
+      <span>${task.name}</span>
+      <button onclick="completeDailyTask(${index})">
+        ${task.completed ? "Undo" : "Complete"}
+      </button>
+      <button onclick="deleteDailyTask(${index})">
+        Delete
+      </button>
+    `;
+
+    list.appendChild(li);
+  });
+}
+
+displayDailyTasks();
+
 </script>
 
 </body>
