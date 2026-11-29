@@ -409,7 +409,7 @@ body.dark-mode p {
   </div>
 </section>
     <section class="card" id="calculator">
-      <h2>🧮 Calculator</h2>
+     <h2>🧮 Calculator</h2>
 
       <input type="number" id="num1" placeholder="First number">
       <input type="number" id="num2" placeholder="Second number">
@@ -421,6 +421,26 @@ body.dark-mode p {
 
       <h3 id="result">Result: 0</h3>
     </section>
+
+<section class="card" id="focus-timer">
+  <h2>⏱️ Focus Timer</h2>
+  <p>Stay Focused. Achieve More!</p>
+
+  <h1 id="timerDisplay">25:00</h1>
+
+  <div class="timer-progress">
+    <div id="timerProgressBar"></div>
+  </div>
+
+  <button onclick="startTimer()">▶ Start</button>
+  <button onclick="pauseTimer()">⏸ Pause</button>
+  <button onclick="resetTimer()">↻ Reset</button>
+
+  <br><br>
+
+  <button onclick="setTimer(25)">📚 Study 25 Min</button>
+  <button onclick="setTimer(5)">☕ Break 5 Min</button>
+</section>
 
 <section class="card" id="stopwatch">
   <h2>⏱️ Stopwatch</h2>
@@ -514,23 +534,7 @@ body.dark-mode p {
   <ul id="dailyTaskList"></ul>
 </section>
  
-<section class="card" id="focus-timer">
-  <h2>⏱️ Focus Timer</h2>
-  <p>Stay Focused. Achieve More!</p>
 
-  <h1 id="timerDisplay">25:00</h1>
-<div class="timer-progress">
-  <div id="timerProgressBar"></div>
-</div>
-  <button onclick="startTimer()">▶ Start</button>
-  <button onclick="pauseTimer()">⏸ Pause</button>
-  <button onclick="resetTimer()">↻ Reset</button>
-
-  <br><br>
-
-  <button onclick="setTimer(25)">📚 Study 25 Min</button>
-  <button onclick="setTimer(5)">☕ Break 5 Min</button>
-</section>
 <footer>
   <p>© 2026 My Utility Hub by Ansh Singh</p>
   <p>Made with ❤️ and creativity</p>
