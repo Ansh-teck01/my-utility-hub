@@ -359,7 +359,15 @@ body.dark-mode p {
   color: #4f46e5;
   background: #eef2ff;
 }
-
+.calculator-buttons button {
+  height: 65px;
+  font-size: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e0e7ff;
+  color: #1e3a8a;
+  font-weight: bold;
+}
 </style>
 </head>
 
@@ -445,15 +453,27 @@ body.dark-mode p {
     <section class="card" id="calculator">
      <h2>🧮 Calculator</h2>
 
-      <input type="number" id="num1" placeholder="First number">
-      <input type="number" id="num2" placeholder="Second number">
+      <div id="calcDisplay">0</div>
 
       <button onclick="calculate('+')">+</button>
       <button onclick="calculate('-')">−</button>
       <button onclick="calculate('*')">×</button>
       <button onclick="calculate('/')">÷</button>
 
-      <h3 id="result">Result: 0</h3>
+     <div class="calculator-buttons">
+  <button onclick="pressNumber('7')">7</button>
+  <button onclick="pressNumber('8')">8</button>
+  <button onclick="pressNumber('9')">9</button>
+  <button onclick="pressNumber('4')">4</button>
+  <button onclick="pressNumber('5')">5</button>
+  <button onclick="pressNumber('6')">6</button>
+  <button onclick="pressNumber('1')">1</button>
+  <button onclick="pressNumber('2')">2</button>
+  <button onclick="pressNumber('3')">3</button>
+  <button onclick="pressNumber('0')">0</button>
+  <button onclick="clearCalc()">C</button>
+  <button onclick="calculateResult()">=</button>
+</div>
     </section>
 
 <section class="card" id="focus-timer">
@@ -575,39 +595,57 @@ body.dark-mode p {
 </footer>
 
 <script>
+let calcValue = "";
+let firstNumber = null;
+let calcOperator = null;
+
+function pressNumber(number) {
+  calcValue += number;
+  document.getElementById("calcDisplay").innerText = calcValue;
+}
+
 function calculate(operator) {
-  let a = Number(document.getElementById("num1").value);
-  let b = Number(document.getElementById("num2").value);
+  if (calcValue === "") return;
+
+  firstNumber = Number(calcValue);
+  calcOperator = operator;
+  calcValue = "";
+  document.getElementById("calcDisplay").innerText = "0";
+}
+
+function calculateResult() {
+  if (firstNumber === null || calcValue === "") return;
+
+  let secondNumber = Number(calcValue);
   let answer;
 
-  if (
-    document.getElementById("num1").value === "" ||
-    document.getElementById("num2").value === ""
-  ) {
-    document.getElementById("result").innerText =
-      "Please enter both numbers!";
-    return;
-  }
+  if (calcOperator === "+") answer = firstNumber + secondNumber;
+  if (calcOperator === "-") answer = firstNumber - secondNumber;
+  if (calcOperator === "*") answer = firstNumber * secondNumber;
 
-  if (operator === "+") answer = a + b;
-  if (operator === "-") answer = a - b;
-  if (operator === "*") answer = a * b;
-
-  if (operator === "/") {
-    if (b === 0) {
-      document.getElementById("result").innerText =
-        "Cannot divide by zero!";
+  if (calcOperator === "/") {
+    if (secondNumber === 0) {
+      document.getElementById("calcDisplay").innerText = "Cannot divide by 0";
+      clearCalc();
       return;
     }
-    answer = a / b;
+    answer = firstNumber / secondNumber;
   }
 
-  document.getElementById("result").innerText =
-    "Result: " + answer;
+  calcValue = String(answer);
+  firstNumber = null;
+  calcOperator = null;
+  document.getElementById("calcDisplay").innerText = calcValue;
+}
+
+function clearCalc() {
+  calcValue = "";
+  firstNumber = null;
+  calcOperator = null;
+  document.getElementById("calcDisplay").innerText = "0";
 }
 let stopwatchInterval = null;
 let elapsedTime = 0;
-
 function startStopwatch() {
   if (stopwatchInterval) return;
 
