@@ -333,7 +333,14 @@ function addTask() {
   li.appendChild(btn);
   document.getElementById("taskList").appendChild(li);
   input.value = "";
+input.focus();
 }
+  document.getElementById("taskInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    addTask();
+  }
+});  
 function clearAllTasks() {
   if (confirm("Are you sure you want to delete all tasks?")) {
     document.getElementById("taskList").innerHTML = "";
