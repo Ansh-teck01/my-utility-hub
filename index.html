@@ -6,18 +6,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Utility Hub by Ansh Singh</title>
 
-<style>
-* {
-  box-sizing: border-box;
+}<style>
+  * {
+    box-sizing: border-box;
+}
+  .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
 }
 
+.dashboard-item {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid #bfdbfe;
+}
+
+.dashboard-item h3 {
+  color: #1d4ed8;
+  margin-bottom: 8px;
+}
+
+.dashboard-item p {
+  color: #475569;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+   }
+  * {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   color: #1e293b;
 }
-
+  
 header {
   background: linear-gradient(135deg, #2563eb, #1e40af);
   color: white;
@@ -170,6 +201,52 @@ body.dark-mode h2,
 body.dark-mode p {
   color: inherit;
 }
+  .home-hero {
+  background: linear-gradient(135deg, #0f172a, #312e81, #581c87);
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+.home-hero h1 {
+  color: #60a5fa;
+  font-size: 32px;
+}
+
+.home-hero h2 {
+  color: #c084fc;
+  font-size: 27px;
+}
+
+.home-hero p {
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.explore-btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #2563eb, #9333ea);
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 15px;
+}
+
+.motivation-box {
+  background: rgba(255,255,255,0.1);
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 25px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.motivation-box h3 {
+  color: #facc15;
+}
 </style>
 </head>
 
@@ -197,8 +274,59 @@ body.dark-mode p {
 
   <p id="clock"></p>
 
-  <div class="grid">
+<section class="home-hero" id="home">
 
+  <h1>🚀 Welcome to My Utility Hub</h1>
+
+  <h2>Dream. Learn. Achieve.</h2>
+
+  <p>Your Future Starts Today!</p>
+
+  <p>
+    हर दिन कुछ नया सीखो,
+    अपने सपनों की तरफ आगे बढ़ो।
+  </p>
+
+  <a href="#calculator" class="explore-btn">
+    🚀 Explore Tools
+  </a>
+
+  <div class="motivation-box">
+    <h3>🔥 Today's Motivation</h3>
+    <p>"Small Steps Every Day Lead to Big Success!"</p>
+    <p>आज की मेहनत, कल की सफलता। 💯</p>
+  </div>
+
+</section>
+
+  <div class="grid">
+<section class="card" id="dashboard">
+  <h2>📊 My Dashboard</h2>
+
+  <p>Welcome to My Utility Hub!</p>
+
+  <div class="dashboard-grid">
+    <div class="dashboard-item">
+      <h3>🧮 Calculator</h3>
+      <p>Quick calculations</p>
+    </div>
+
+    <div class="dashboard-item">
+      <h3>📝 My Notes</h3>
+      <p>Save your notes</p>
+    </div>
+
+    <div class="dashboard-item">
+      <h3>✅ To-do List</h3>
+      <p>Manage your tasks</p>
+    </div>
+
+    <div class="dashboard-item">
+      <h3>⏱️ Stopwatch</h3>
+      <p>Track your time</p>
+    </div>
+  </div>
+</section>
     <section class="card" id="calculator">
       <h2>🧮 Calculator</h2>
 
